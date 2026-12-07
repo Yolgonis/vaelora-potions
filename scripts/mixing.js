@@ -44,7 +44,7 @@ async function drawAsGm(recipient, newName, otherNames) {
   if ( !table ) return console.warn(`${MODULE_ID} | İksir Karışımı Tablosu bulunamadı`);
   await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: recipient }),
-    content: `<p><strong>${otherNames.join(", ")}</strong> ile <strong>${newName}</strong> birbirine karıştı. Bir şeyler ters gidiyor…</p>`
+    content: `<p><strong>${otherNames.map(foundry.utils.escapeHTML).join(", ")}</strong> ile <strong>${foundry.utils.escapeHTML(newName)}</strong> birbirine karıştı. Bir şeyler ters gidiyor…</p>`
   });
   const { roll, results } = await table.roll();
   await table.toMessage(results, {
