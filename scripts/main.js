@@ -234,6 +234,13 @@ Hooks.on("dnd5e.preUseActivity", (activity, usageConfig) => {
   if ( activity.type === "heal" ) usageConfig.subsequentActions = false;
 });
 
+// Midi-QOL subsequentActions'a bakmadan ikinci bir iyileştirme zarı atıp uyguluyordu; akışı zarsız tamamlanır.
+Hooks.on("midi-qol.preDamageRoll", (workflow, activity) => {
+  if ( (activity?.type !== "heal") || !isEnabled() || !isDrinkActivity(activity) ) return;
+  workflow.resume("noDamage");
+  return false;
+});
+
 Hooks.on("dnd5e.postUseActivity", (activity) => {
   if ( !isEnabled() || !isDrinkActivity(activity) ) return;
   if ( !pendingRecipients.has(activity.uuid) ) return;
