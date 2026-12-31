@@ -241,6 +241,12 @@ Hooks.on("midi-qol.preDamageRoll", (workflow, activity) => {
   return false;
 });
 
+// İyileştirmeyi betik uyguladığı için karttaki "Healing" düğmesinin işi yok.
+Hooks.on("dnd5e.renderChatMessage", (message, html) => {
+  const button = html.querySelector("[data-action=rollHealing]");
+  if ( button && isEnabled() && isDrinkActivity(message.getAssociatedActivity()) ) (button.closest("li") ?? button).remove();
+});
+
 Hooks.on("dnd5e.postUseActivity", (activity) => {
   if ( !isEnabled() || !isDrinkActivity(activity) ) return;
   if ( !pendingRecipients.has(activity.uuid) ) return;
